@@ -13,48 +13,49 @@
    PICTURE: today's combined equity curve + the P/L/news calendar, framed like the device
    COLOUR and TYPE: black ground, amber/orange neon borders, gold headings, green profit, red loss; Exo 2 italic + Kanit
    LAYOUT: device header with status pills, content panels, bottom tab bar like the device */
-:root{color-scheme:dark;--bg:#040405;--pan:#0a0a0c;--pan2:#131316;--line:#3b2a10;--ln2:#5a3c10;--ink:#f3f1ec;--mut:#a39a8c;--g:#2bff7a;--gd:#0b2e18;--r:#ff3b4f;--rd:#2e0b10;--au:#ffc23a;--o:#ff9a1f;--ad:#2e1f06;--lo:#5c5650}
+:root{color-scheme:dark;--bg:#030a06;--pan:#08130d;--pan2:#0f1c15;--line:#1e3a2b;--ln2:#2f5a42;--ink:#f3f1ec;--mut:#9fae9f;--g:#2bff7a;--gd:#0b2e18;--r:#ff3b4f;--rd:#2e0b10;--au:#f7d774;--o:#d9b44a;--ad:#1d3a22;--lo:#4f6157}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;background:#000}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1d1206 0%,#070605 45%,#020203 100%) fixed;color:var(--ink);font:15px/1.5 Kanit,"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:400;overflow-x:clip;min-height:100vh;padding:12px}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#0d2a1c 0%,#05120c 45%,#020805 100%) fixed;color:var(--ink);font:15px/1.5 Kanit,"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:400;overflow-x:clip;min-height:100vh;padding:12px}
 h1,h2,h3,.num,.title{font-family:"Exo 2",Kanit,sans-serif;font-weight:700;margin:0}
 h2{font-size:17px;display:flex;align-items:center;gap:8px;color:var(--au);font-family:Kanit,sans-serif;font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--o);outline-offset:2px}
-.frame{max-width:1680px;margin:0 auto;border:2px solid #ff9a1f;border-radius:30px;padding:14px clamp(10px,1.6vw,22px) 0;background:linear-gradient(180deg,#0b0907,#050505 30%);box-shadow:0 0 0 5px #120b03,0 0 0 7px #ff9a1f55,0 0 38px #ff8a0055,inset 0 0 40px #ff8a0018;position:relative}
+.frame{max-width:1680px;margin:0 auto;border:2px solid #d9b44a;border-radius:30px;padding:14px clamp(10px,1.6vw,22px) 0;background:linear-gradient(180deg,#07140d,#040b07 30%);box-shadow:0 0 0 5px #05140c,0 0 0 7px #d9b44a55,0 0 38px #d4af3755,inset 0 0 40px #d4af3718;position:relative}
 .hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 4px 12px;border-bottom:1.5px solid var(--ln2);margin-bottom:12px}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto}
-.logo svg{filter:drop-shadow(0 0 10px #ff9a1f77);flex:none}
+.logo svg{filter:drop-shadow(0 0 10px #d9b44a77);flex:none}
 .title{font-size:clamp(24px,3.2vw,40px);font-style:italic;font-weight:800;line-height:1;letter-spacing:-.5px;text-shadow:0 2px 0 #000}
-.title em{color:var(--o);text-shadow:0 0 14px #ff9a1f88}
-.sub{font:italic 600 14px "Exo 2",Kanit,sans-serif;color:#e6dccb;display:flex;align-items:center;gap:10px;margin-top:4px}
+.title em{color:var(--o);text-shadow:0 0 14px #d9b44a88}
+.sub{font:italic 600 14px "Exo 2",Kanit,sans-serif;color:#e6e2cf;display:flex;align-items:center;gap:10px;margin-top:4px}
 .stripes{width:58px;height:12px;background:repeating-linear-gradient(115deg,var(--o) 0 8px,transparent 8px 13px);border-radius:2px}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
-.sp{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ln2);background:#0b0b0d;border-radius:12px;padding:6px 12px;font-size:14px;white-space:nowrap;box-shadow:inset 0 0 10px #ff8a0012}
+.sp{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ln2);background:#08120c;border-radius:12px;padding:6px 12px;font-size:14px;white-space:nowrap;box-shadow:inset 0 0 10px #d4af3712}
 #clock{font:700 clamp(20px,2.2vw,30px) "Exo 2",sans-serif;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lo);flex:none}
 .dot.g{background:var(--g);box-shadow:0 0 8px var(--g)}.dot.a{background:var(--o);box-shadow:0 0 8px var(--o)}.dot.r{background:var(--r);box-shadow:0 0 8px var(--r)}
 .viewbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .viewbar h1{font:600 clamp(20px,2.4vw,26px) Kanit,sans-serif;color:#fff}
-.pill{border:1.5px solid var(--ln2);background:#0b0b0d;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pill{border:1.5px solid var(--ln2);background:#08120c;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pill.demo{border-color:var(--o);color:var(--au)}
 main{padding-bottom:20px}
-.card{background:linear-gradient(180deg,#141417,#09090b);border:1.5px solid #c9761a;border-radius:18px;padding:14px;box-shadow:0 0 14px #ff8a0026,inset 0 0 22px #ff8a000c}
+.card{background:linear-gradient(180deg,#0f1d15,#06100a);border:1.5px solid #a8892c;border-radius:18px;padding:14px;box-shadow:0 0 14px #d4af3726,inset 0 0 22px #d4af370c}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .mut{color:var(--mut)}.g{color:var(--g)}.r{color:var(--r)}.au{color:var(--au)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.seg{display:flex;background:#050506;border:1.5px solid var(--ln2);border-radius:12px;padding:3px;gap:2px}
+.seg{display:flex;background:#040c07;border:1.5px solid var(--ln2);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:none;border-radius:9px;padding:6px 10px;min-height:34px;color:var(--mut);font-size:13px;white-space:nowrap}
-.seg button.on{background:linear-gradient(180deg,#ffb43d,#ff8a00);color:#140b00;font-weight:600;box-shadow:0 0 10px #ff8a0077}
-.ibtn{border:1.5px solid var(--o);background:#0b0b0d;color:var(--au);border-radius:12px;min-width:44px;min-height:40px;display:inline-grid;place-items:center;font:700 20px "Exo 2";box-shadow:0 0 8px #ff8a0033}
-.btn{border:1.5px solid #ffb43d;background:linear-gradient(180deg,#ffb43d,#f07c00);color:#140b00;border-radius:12px;padding:9px 16px;min-height:44px;font-weight:600;box-shadow:0 0 12px #ff8a0055}
-.btn.ghost{background:#0b0b0d;color:var(--au);border-color:var(--o)}
+.seg button.on{background:linear-gradient(180deg,#f3d27a,#d4af37);color:#0d1a10;font-weight:600;box-shadow:0 0 10px #d4af3777}
+.ibtn{border:1.5px solid var(--o);background:#08120c;color:var(--au);border-radius:12px;min-width:44px;min-height:40px;display:inline-grid;place-items:center;font:700 20px "Exo 2";box-shadow:0 0 8px #d4af3733}
+.btn{border:1.5px solid #f3d27a;background:linear-gradient(180deg,#f3d27a,#b8901f);color:#0d1a10;border-radius:12px;padding:9px 16px;min-height:44px;font-weight:600;box-shadow:0 0 12px #d4af3755}
+.btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.btn.ghost{background:#08120c;color:var(--au);border-color:var(--o)}
 .view{display:none}.view.on{display:block}
 .home{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.35fr);grid-template-areas:"k k k" "ch ri nw" "ac ac nt" "ca su wk"}
 .kpis{grid-area:k;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.kpi{padding:12px 16px}.kpi .l{font-size:14px;color:#e8dcc6}.kpi .v{font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--au)}.kpi .s{font-size:13px}
+.kpi{padding:12px 16px}.kpi .l{font-size:14px;color:#e6e2cf}.kpi .v{font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--au)}.kpi .s{font-size:13px}
 .kpi.up{border-color:var(--g);background:linear-gradient(180deg,#0d2a17,#06110a);box-shadow:0 0 16px #2bff7a33,inset 0 0 20px #2bff7a14}.kpi.up .v{color:var(--g)}
 .kpi.dn{border-color:var(--r);background:linear-gradient(180deg,#2e0c12,#12060a);box-shadow:0 0 16px #ff3b4f33,inset 0 0 20px #ff3b4f14}.kpi.dn .v{color:var(--r)}
 .a-ch{grid-area:ch}.a-ri{grid-area:ri}.a-nw{grid-area:nw}.a-ac{grid-area:ac}.a-nt{grid-area:nt}.a-ca{grid-area:ca}.a-su{grid-area:su}.a-wk{grid-area:wk}
@@ -64,26 +65,26 @@ main{padding-bottom:20px}
 .ring{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ring svg{width:120px;height:120px;flex:none;filter:drop-shadow(0 0 8px #2bff7a55)}
 .ring ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:1}
-.ring li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#070708}
+.ring li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#06100a}
 .ring li>span{display:inline-flex;align-items:center;gap:8px}
 .big{font-size:clamp(22px,2.4vw,30px)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-weight:500;color:var(--au);text-align:left;font-size:12px;padding:6px;border-bottom:1.5px solid var(--ln2)}
-td{padding:8px 6px;border-bottom:1px solid #22190c;vertical-align:top}
+td{padding:8px 6px;border-bottom:1px solid #16291e;vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cur{font:700 12px "Exo 2";border:1px solid var(--ln2);color:var(--au);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .imp{font-size:12px;border-radius:7px;padding:2px 8px;white-space:nowrap;font-weight:600}
-.imp.High{background:#d4192f;color:#fff;box-shadow:0 0 8px #ff3b4f66}.imp.Medium{background:#ff9a1f;color:#140b00}.imp.Low,.imp.Holiday{background:#2c2822;color:#d8d0c3}
+.imp.High{background:#d4192f;color:#fff;box-shadow:0 0 8px #ff3b4f66}.imp.Medium{background:#d9b44a;color:#0d1a10}.imp.Low,.imp.Holiday{background:#1c2d23;color:#d8d0c3}
 .accs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
-.acc{background:#070708;border:1.5px solid var(--ln2);border-radius:14px;padding:12px;font-size:13px}
+.acc{background:#06100a;border:1.5px solid var(--ln2);border-radius:14px;padding:12px;font-size:13px}
 .acc .row{display:flex;justify-content:space-between;gap:8px}
 .acc h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;font-style:italic}
 .tag{font:700 11px "Exo 2";border-radius:6px;padding:1px 8px;background:var(--gd);color:var(--g);border:1px solid #2bff7a66;white-space:nowrap}
-.tag.off{background:#221e19;color:var(--mut);border-color:#4a4238}
+.tag.off{background:#16231c;color:var(--mut);border-color:#344a3d}
 .spark{width:100%;height:36px;display:block;margin-top:6px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dow{text-align:center;font-size:13px;color:var(--au);padding:4px 0}.dow.sun{color:var(--r)}
-.day{border:1px solid #2a1e0c;background:#070708;border-radius:10px;min-height:62px;padding:5px 6px;text-align:left;display:flex;flex-direction:column;gap:1px;position:relative}
+.day{border:1px solid #1a3226;background:#06100a;border-radius:10px;min-height:62px;padding:5px 6px;text-align:left;display:flex;flex-direction:column;gap:1px;position:relative}
 .day:hover{border-color:var(--o)}
 .day .d{font:700 15px "Exo 2"}
 .day .p{font:600 12px "Exo 2";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -92,12 +93,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 i.H{background:var(--r)}i.M{background:var(--o)}i.N{border:1.5px solid var(--ink);width:8px!important;height:8px!important}
 .day.out{opacity:.35}
 .day.today{border-color:var(--g);box-shadow:0 0 10px #2bff7a55,inset 0 0 0 1px var(--g)}
-.day.sel{background:#2a1904;border-color:var(--o);box-shadow:0 0 10px #ff8a0066}
+.day.sel{background:#123522;border-color:var(--o);box-shadow:0 0 10px #d4af3766}
 .big-cal .day{min-height:86px;padding:7px 8px}.big-cal .day .d{font-size:18px}.big-cal .day .p{font-size:13px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin-top:10px;align-items:center}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .sum{display:grid;gap:8px}
-.sum .ln{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--ln2);border-radius:10px;background:#070708}
+.sum .ln{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--ln2);border-radius:10px;background:#06100a}
 .calv{display:grid;gap:14px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .stackc{display:grid;gap:14px;align-content:start}
 .chk{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
@@ -106,32 +107,54 @@ i.H{background:var(--r)}i.M{background:var(--o)}i.N{border:1.5px solid var(--ink
 .chk span{flex:1}.chk li.done span{color:var(--mut);text-decoration:line-through}
 .chk .x{border:0;background:none;color:var(--mut);min-width:36px;min-height:36px;border-radius:8px}
 .addrow{display:flex;gap:8px}
-.inp,textarea,select{width:100%;background:#050506;border:1.5px solid var(--ln2);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.inp,textarea,select{width:100%;background:#040c07;border:1.5px solid var(--ln2);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
 .inp:focus,textarea:focus,select:focus{border-color:var(--o)}
 textarea{min-height:96px;resize:vertical;margin-top:10px}
-.prog{height:12px;border-radius:99px;background:#1d1710;overflow:hidden;margin:6px 0;border:1px solid var(--ln2)}
-.prog b{display:block;height:100%;background:linear-gradient(90deg,#ff3b4f,#ffc23a 50%,#2bff7a)}
-.wk li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #22190c}
+.prog{height:12px;border-radius:99px;background:#13261b;overflow:hidden;margin:6px 0;border:1px solid var(--ln2)}
+.prog b{display:block;height:100%;background:linear-gradient(90deg,#ff3b4f,#f7d774 50%,#2bff7a)}
+.wk li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #16291e}
 .wk{list-style:none;margin:0;padding:0}
 .newsday{margin-bottom:14px}.newsday h3{font:600 15px Kanit;margin:6px 0;color:var(--o)}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);min-width:150px}
 .form{display:grid;gap:12px;max-width:640px}.form label{display:grid;gap:5px;font-size:14px;color:var(--mut)}
 .steps{max-width:820px}.steps li{margin-bottom:8px}
-pre{background:#050506;border:1px solid var(--ln2);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px}
+pre{background:#040c07;border:1px solid var(--ln2);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px}
 code{overflow-wrap:anywhere;color:var(--au)}
 .empty{color:var(--mut);padding:14px 0;text-align:center;font-size:14px}
-.nav{position:sticky;bottom:0;z-index:30;display:flex;gap:6px;margin:0 -2px;padding:10px 4px 14px;background:linear-gradient(180deg,#0a0908ee,#050505);border-top:1.5px solid var(--ln2);border-radius:0 0 26px 26px}
-.nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid transparent;background:none;border-radius:14px;padding:10px 8px;min-height:48px;color:#e8dcc6;font-weight:500;font-size:16px}
+.nav{position:sticky;bottom:0;z-index:30;display:flex;gap:6px;margin:0 -2px;padding:10px 4px 14px;background:linear-gradient(180deg,#07120cee,#040b07);border-top:1.5px solid var(--ln2);border-radius:0 0 26px 26px}
+.nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid transparent;background:none;border-radius:14px;padding:10px 8px;min-height:48px;color:#e6e2cf;font-weight:500;font-size:16px}
 .nav button svg{width:24px;height:24px;flex:none}
 .nav button:hover{color:var(--au)}
-.nav button.on{color:var(--au);border-color:var(--o);background:linear-gradient(180deg,#2a1904,#120b02);box-shadow:0 0 12px #ff8a0066,inset 0 0 10px #ff8a0033}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1a1206;border:1.5px solid var(--o);border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.nav button.on{color:var(--au);border-color:var(--o);background:linear-gradient(180deg,#123522,#061309);box-shadow:0 0 12px #d4af3766,inset 0 0 10px #d4af3733}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0c2216;border:1.5px solid var(--o);border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 #toast.on{opacity:1}
 .sample{font-size:12px;color:var(--o)}
 .scroll{overflow-x:auto}
+.ctls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.ctl{background:linear-gradient(180deg,#0e1b14,#06100a);border:1.5px solid var(--ln2);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start}
+.ctl.on{border-color:#a8892c;box-shadow:0 0 12px #d4af3722}
+.ctl h3{font-size:18px;font-style:italic;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ctl .brk{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:800 15px "Exo 2";color:#0d1a10;background:linear-gradient(180deg,#f7d774,#d4af37);flex:none}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.kv div{background:#040c07;border:1px solid #1a3226;border-radius:10px;padding:6px 10px}
+.kv span{display:block;font-size:12px;color:var(--mut)}.kv b{font:700 16px "Exo 2";font-variant-numeric:tabular-nums}
+.sw{position:relative;width:62px;height:34px;border-radius:99px;border:1.5px solid var(--ln2);background:#2a1414;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#bdb4a6;transition:transform .2s}
+.sw[aria-checked=true]{background:#0f3d20;border-color:var(--g);box-shadow:0 0 10px #2bff7a55}.sw[aria-checked=true]::after{transform:translateX(28px);background:var(--g)}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.crow>span{font-size:14px;color:#e6e2cf}
+.lot{display:flex;align-items:center;gap:6px}.lot input{width:92px;text-align:center;font:700 18px "Exo 2";padding:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--ln2);background:#08120c;color:var(--mut);border-radius:999px;padding:6px 12px;min-height:38px;font:600 13px "Exo 2",Kanit}
+.chip[aria-pressed=true]{border-color:var(--o);color:#0d1a10;background:linear-gradient(180deg,#f3d27a,#d4af37);box-shadow:0 0 8px #d4af3766}
+.sync{font-size:12px;display:flex;align-items:center;gap:6px}
+.accsel{min-height:38px;padding:6px 10px;font-size:14px;width:auto;max-width:220px}
+tr.tot td{border-top:2px solid var(--ln2);font-weight:600;color:var(--au)}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
 @media(max-width:1280px){.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"k k" "ch ch" "ri nw" "ac ac" "ca su" "nt wk"}}
 @media(max-width:1000px){.calv{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--o);box-shadow:0 -6px 20px #ff8a0033}.nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;min-height:52px}.nav button svg{width:22px;height:22px}main{padding-bottom:90px}.frame{padding-bottom:4px}}
+@media(max-width:900px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--o);box-shadow:0 -6px 20px #d4af3733}.nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;min-height:52px}.nav button svg{width:22px;height:22px}main{padding-bottom:90px}.frame{padding-bottom:4px}}
 @media(max-width:700px){body{padding:6px}.frame{border-radius:22px;padding:10px 10px 0}.home{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "ch" "ri" "nw" "ac" "nt" "ca" "su" "wk"}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px 12px}.kpi .v{font-size:clamp(17px,5.2vw,24px)}.stripes{display:none}.logo svg{width:46px;height:46px}.sub{font-size:12px}.hdr{gap:8px}.sp{padding:4px 8px;font-size:12px}#clock{margin-left:auto}}
 @media(max-width:600px){.accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.acc{padding:10px;font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}
  .day{min-height:52px;padding:4px}.day .p{font-size:10.5px}.big-cal .day{min-height:64px;padding:4px}.big-cal .day .d{font-size:15px}.big-cal .day .p{font-size:11px}}
@@ -141,7 +164,7 @@ code{overflow-wrap:anywhere;color:var(--au)}
 </head>
 <body>
 <div class="frame">
-<header class="hdr"><div class="logo"><svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="rh" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#aeb2ba"/></radialGradient></defs><line x1="32" y1="5" x2="32" y2="13" stroke="#ffb43d" stroke-width="3"/><circle cx="32" cy="5" r="3.6" fill="#ffb43d"/><path d="M9 30a23 21 0 0 1 46 0" fill="none" stroke="#ff9a1f" stroke-width="3.2"/><rect x="5" y="26" width="10" height="20" rx="4.5" fill="#ff9a1f"/><rect x="49" y="26" width="10" height="20" rx="4.5" fill="#ff9a1f"/><rect x="12" y="13" width="40" height="40" rx="15" fill="url(#rh)"/><rect x="17" y="22" width="30" height="20" rx="9" fill="#0b0b0e"/><ellipse cx="25" cy="32" rx="4.2" ry="4.6" fill="#ffd23a"/><ellipse cx="39" cy="32" rx="4.2" ry="4.6" fill="#ffd23a"/><path d="M27 47h10" stroke="#5b5e66" stroke-width="2.5" stroke-linecap="round"/></svg><div><div class="title">CR <em>DatBot</em> P/L Hub</div><div class="sub">MT5 Profit / Loss · News Calendar v1.1<span class="stripes"></span></div></div></div><div class="pills" id="pills"></div><span id="clock"></span></header>
+<header class="hdr"><div class="logo"><svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="rh" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#aeb2ba"/></radialGradient></defs><line x1="32" y1="5" x2="32" y2="13" stroke="#f3d27a" stroke-width="3"/><circle cx="32" cy="5" r="3.6" fill="#f3d27a"/><path d="M9 30a23 21 0 0 1 46 0" fill="none" stroke="#d9b44a" stroke-width="3.2"/><rect x="5" y="26" width="10" height="20" rx="4.5" fill="#d9b44a"/><rect x="49" y="26" width="10" height="20" rx="4.5" fill="#d9b44a"/><rect x="12" y="13" width="40" height="40" rx="15" fill="url(#rh)"/><rect x="17" y="22" width="30" height="20" rx="9" fill="#072014"/><ellipse cx="25" cy="32" rx="4.2" ry="4.6" fill="#f7d774"/><ellipse cx="39" cy="32" rx="4.2" ry="4.6" fill="#f7d774"/><path d="M27 47h10" stroke="#5b5e66" stroke-width="2.5" stroke-linecap="round"/></svg><div><div class="title">CR <em>DatBot</em> P/L Hub</div><div class="sub">MT5 Profit / Loss · Control · News Calendar v2.0<span class="stripes"></span></div></div></div><div class="pills" id="pills"></div><span id="clock"></span></header>
 <main>
   <div class="viewbar"><h1 id="ttl">ทุกบัญชี MT5</h1><span class="pill" id="st"></span></div>
   <section class="view" id="v-home"></section>
@@ -153,7 +176,8 @@ code{overflow-wrap:anywhere;color:var(--au)}
     <div class="card"><div class="hd"><h2>เชื่อมต่อ Firebase</h2></div>
       <form class="form" id="fcfg">
         <label>Firebase Realtime Database URL<input class="inp" id="c-url" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off"></label>
-        <label>Database secret (ถ้ามี)<input class="inp" id="c-auth" type="password" autocomplete="off"></label>
+        <label>รหัสห้อง DatBot (Room key)<span style="display:flex;gap:8px"><input class="inp" id="c-room" type="password" autocomplete="off" spellcheck="false" placeholder="วางรหัสยาว 32 ตัวจาก log ของ EA"><button class="btn ghost" type="button" data-act="rshow" style="min-height:44px;padding:6px 12px">แสดง</button><button class="btn ghost" type="button" data-act="rcopy" style="min-height:44px;padding:6px 12px">คัดลอก</button></span></label>
+        <details><summary class="mut" style="cursor:pointer">ตัวเลือกเพิ่มเติม</summary><label style="margin-top:8px">Database secret (ไม่ต้องใส่ถ้าใช้รหัสห้อง)<input class="inp" id="c-auth" type="password" autocomplete="off"></label></details>
         <label>เขตเวลา (ต้องตรงกับ TZOffsetHours ใน EA)<select id="c-tz"><option value="America/Los_Angeles">แคลิฟอร์เนีย (Los Angeles)</option><option value="Asia/Bangkok">ไทย (Bangkok)</option><option value="America/New_York">New York</option><option value="Europe/London">London</option></select></label>
         <label>เป้ากำไรต่อวัน (USD)<input class="inp" id="c-target" type="number" min="0" step="50"></label>
         <label>รีเฟรชทุก (วินาที)<input class="inp" id="c-poll" type="number" min="5" step="5"></label>
@@ -163,20 +187,22 @@ code{overflow-wrap:anywhere;color:var(--au)}
     </div>
     <div class="card steps"><div class="hd"><h2>วิธีต่อ MT5 เข้ากับ DatBot</h2></div>
       <ol>
-        <li>ใน Firebase project เดิมของคุณ เปิด Realtime Database แล้วคัดลอก URL มาใส่ช่องด้านซ้าย ข้อมูลจะเก็บแยกไว้ใต้ <code>/plbot</code> ไม่ชนกับ EA Office</li>
-        <li>เอา Database secret จาก Project settings → Service accounts → Database secrets ใส่ทั้งใน EA และหน้านี้ แล้วตั้ง rules ให้ปิดไว้แบบด้านล่าง (secret ผ่าน rules ได้ คนอื่นอ่านไม่ได้)</li>
+        <li>ใส่ Firebase Realtime Database URL ในช่องด้านซ้าย ข้อมูลเก็บแยกไว้ใต้ <code>/plbot/รหัสห้อง</code> ไม่ชนกับ EA Office</li>
+        <li>EA <code>CR_PLHub_Pusher</code> สร้างรหัสห้องยาว 32 ตัวให้เองตอนติดครั้งแรก ทุก MT5 ในเครื่องเดียวกันใช้รหัสเดียวกันอัตโนมัติ เปิดแท็บ Experts ใน MT5 หาบรรทัด <b>DatBot room key</b> คัดลอกรหัสมาวางที่ช่องด้านซ้าย</li>
+        <li>VPS เครื่องอื่น: ใส่รหัสเดียวกันในช่อง <code>RoomKey</code> ของ EA ข้อมูลจะเข้าห้องเดียวกัน</li>
+        <li>ใครรู้รหัสห้องจะดูข้อมูลและสั่ง EA ได้ อย่าส่งรหัสหรือภาพหน้าตั้งค่าให้คนอื่น</li>
         <li>ใน MT5 ทุกเครื่อง: Tools → Options → Expert Advisors → ติ๊ก Allow WebRequest แล้วเพิ่ม URL Firebase ของคุณ และ <code>https://nfs.faireconomy.media</code></li>
         <li>ลาก <code>CR_PLHub_Pusher.mq5</code> ลงกราฟไหนก็ได้ 1 กราฟต่อบัญชี ตั้ง AccountLabel (เช่น Exness) และเปิด <code>PushNews=true</code> แค่เครื่องเดียว</li>
         <li>เอา <code>index.html</code> ขึ้น GitHub Pages (เช่น repo ใหม่ crcool2/datbot-pl-hub) แล้วเปิดลิงก์ได้ทั้งมือถือและคอม</li>
       </ol>
       <div class="hd"><b>Firebase rules</b><button class="btn ghost" type="button" data-act="copy" data-src="rules">คัดลอก</button></div>
-      <pre id="rules">{
-  "rules": {
-    ".read": false,
-    ".write": false
+      <pre id="rules">"plbot": {
+  "$room": {
+    ".read": "$room.length >= 24",
+    ".write": "$room.length >= 24"
   }
 }</pre>
-      <p class="mut" style="font-size:13px">ถ้า rooms ของ DatBot EA Office ใช้ rules เปิดอยู่ ให้เก็บส่วนนั้นไว้ แล้วเพิ่มแค่ <code>"plbot": {".read": false, ".write": false}</code></p>
+      <p class="mut" style="font-size:13px">ใส่ส่วนนี้ไว้ใน "rules" ของ Firebase ข้าง ๆ rooms ของ EA Office</p>
     </div>
     </div>
   </section>
@@ -185,7 +211,7 @@ code{overflow-wrap:anywhere;color:var(--au)}
     <button data-act="go" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าหลัก</button>
     <button data-act="go" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ปฏิทิน</button>
     <button data-act="go" data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>ข่าว FF</button>
-    <button data-act="go" data-v="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 3 2 4-5"/></svg>บัญชี MT5</button>
+    <button data-act="go" data-v="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 3 2 4-5"/></svg>บัญชี & ควบคุม</button>
     <button data-act="go" data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ตั้งค่า</button>
   </nav>
 </div>
@@ -195,8 +221,9 @@ code{overflow-wrap:anywhere;color:var(--au)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('crpl_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('crpl_'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({url:'',auth:'',tz:'America/Los_Angeles',target:500,poll:15,cur:'ALL',imp:'Medium'},LS.get('cfg',{}));
-const S={accounts:{},daily:{},news:[],notes:LS.get('notes',{}),live:false,demo:false,err:'',upd:null,view:'home',sel:null,month:null,ntab:'today',wk:0};
+const cfg=Object.assign({url:'',room:'',auth:'',tz:'America/Los_Angeles',target:500,poll:15,cur:'ALL',imp:'Medium'},LS.get('cfg',{}));
+const S={accounts:{},daily:{},news:[],notes:LS.get('notes',{}),ctl:{},draft:{},live:false,demo:false,err:'',upd:null,view:'home',sel:null,month:null,ntab:'today',wk:0,acc:LS.get('acc','ALL')};
+const CH=['HAMZA','VIP','FREE','AFRAZ','EXPERT'];
 const TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TMS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const TD=['อา','จ','อ','พ','พฤ','ศ','ส'];
@@ -211,25 +238,27 @@ const addD=(k,n)=>{const d=kd(k);d.setUTCDate(d.getUTCDate()+n);return d.toISOSt
 const thDate=(k,long)=>{const d=kd(k);return (long?TDL[d.getUTCDay()]+' ':'')+d.getUTCDate()+' '+(long?TM:TMS)[d.getUTCMonth()]+' '+d.getUTCFullYear()};
 const minsNow=()=>{const [h,m]=hm(new Date()).split(':').map(Number);return h*60+m};
 const fm=(v,s)=>{v=+v||0;return (s&&v>0?'+':'')+(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
-const fk=v=>{const a=Math.abs(v);return (v>0?'+':v<0?'-':'')+(a>=1e3?(a/1e3).toFixed(a>=1e5?0:1)+'K':a.toFixed(0))};
+const fk=v=>{const a=Math.abs(v);return (v>0?'+':v<0?'-':'')+(a>=1e3?(a/1e3).toFixed(a>=1e5?0:1)+'K':a.toFixed(a<10?2:a<100?1:0))};
 const fy=v=>'$'+(Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(0));
+const rate=a=>/^US[C¢]$/i.test(String(a&&a.currency||''))?0.01:1;
+const fmA=(a,v,s)=>{if(rate(a)===1)return fm(v,s);v=+v||0;return (s&&v>0?'+':'')+(v<0?'-':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ¢'};
 const pc=v=>(v>0?'+':'')+(+v||0).toFixed(2)+'%';
 const cls=v=>v>0?'g':v<0?'r':'mut';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
 
 /* ---------- data ---------- */
-const fbu=p=>cfg.url.replace(/\/+$/,'')+'/plbot/'+p+'.json'+(cfg.auth?'?auth='+encodeURIComponent(cfg.auth):'');
+const fbu=p=>cfg.url.replace(/\/+$/,'')+'/plbot/'+encodeURIComponent(cfg.room)+'/'+p+'.json'+(cfg.auth?'?auth='+encodeURIComponent(cfg.auth):'');
 async function getJ(p){const r=await fetch(fbu(p),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 function flatNews(nw){const seen=new Set(),out=[];for(const arr of Object.values(nw||{})){for(const e of (Array.isArray(arr)?arr:Object.values(arr||{}))){if(!e||!e.date)continue;const id=e.date+e.country+e.title;if(seen.has(id))continue;seen.add(id);const d=new Date(e.date);if(isNaN(d))continue;out.push({t:String(e.title||''),c:String(e.country||''),d,i:String(e.impact||'Low'),f:String(e.forecast||''),p:String(e.previous||''),a:String(e.actual||'')})}}return out.sort((a,b)=>a.d-b.d)}
 async function loadFast(){
-  if(!cfg.url){if(!S.demo)demo();return render()}
+  if(!cfg.url||cfg.room.length<24){if(!S.demo)demo();return render()}
   try{S.accounts=await getJ('accounts')||{};S.live=true;S.demo=false;S.err='';S.upd=new Date()}
   catch(e){S.err=String(e.message||e);if(!S.live&&!S.demo)demo()}
   render();
 }
 async function loadSlow(){
-  if(!cfg.url)return;
-  try{const [d,nw,nt]=await Promise.all([getJ('daily'),getJ('newsweeks'),getJ('notes')]);S.daily=d||{};S.news=flatNews(nw);if(nt){S.notes=Object.assign({},S.notes,nt);LS.set('notes',S.notes)}}
+  if(!cfg.url||cfg.room.length<24)return;
+  try{const [d,nw,nt,ct]=await Promise.all([getJ('daily'),getJ('newsweeks'),getJ('notes'),getJ('control')]);S.daily=d||{};S.ctl=ct||{};S.news=flatNews(nw);if(nt){S.notes=Object.assign({},S.notes,nt);LS.set('notes',S.notes)}}
   catch(e){S.err=String(e.message||e)}
   render();
 }
@@ -239,18 +268,19 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function demo(){
   const r=rng(2611),now=new Date(),tk=todayK(),mn=Math.max(30,minsNow());
   S.demo=true;S.live=false;S.accounts={};S.daily={};S.upd=now;
-  const defs=[['FTMO','52123456','FTMO-Server',100000],['Exness','88445566','Exness-MT5Real8',150000],['Vantage','77889911','VantageInternational-Live',100000],['IC Markets','66997788','ICMarketsSC-MT5-2',80000],['The5ers','55667733','FivePercentOnline-Real',82430]];
+  const defs=[['InterStellar MT56','97118135','InterStellarFinancial-Server',123.64,'USD','InterStellar'],['WeMasterTrade','1245497','WeMasterTrade-Virtual',15457.16,'USD','WeMasterTrade'],['FTMO 100k','510348636','FTMO-Server',96624.13,'USD','FTMO'],['VT Markets','37088898','VTMarkets-Live 9',45.58,'USD','VT Markets'],['InterStellar MT52','97142741','InterStellarFinancial-Server',6500.24,'USC','InterStellar'],['Weltrade Pro','16712238','Weltrade-Real',96.93,'USD','Weltrade']];
   const dayGen=(bal,bias)=>{const t=1+Math.floor(r()*6);let w=0,l=0,wa=0,la=0;for(let j=0;j<t;j++){if(r()<.66+bias){w++;wa+=bal*(.0012+r()*.005)}else{l++;la+=bal*(.0015+r()*.006)}}return{pl:+(wa-la).toFixed(2),t,w,l,wa:+wa.toFixed(2),la:+la.toFixed(2)}};
-  defs.forEach(([lab,login,srv,bal],i)=>{
+  defs.forEach(([lab,login,srv,bal,cur,brk],i)=>{
     const days={};
     for(let k=80;k>=1;k--){const key=addD(tk,-k),wd=kd(key).getUTCDay();if(wd===0||wd===6)continue;days[key]=dayGen(bal,0)}
-    days[tk]=dayGen(bal,i===4?-.4:.12);
+    days[tk]=dayGen(bal,i===2?-.4:.12);
     const flo=+(bal*(r()-.4)*.008).toFixed(2),start=bal-days[tk].pl,end=bal+flo,curve=[];
     let w=0;const steps=Math.floor(mn/5),walk=[0];for(let s=1;s<=steps;s++){w+=(r()-.5)*bal*.0016;walk.push(w)}
     walk.forEach((v,s)=>curve.push([s*5,+(start+(end-start)*(s/steps)+v-walk[steps]*(s/steps)).toFixed(2)]));
     const pos=Math.floor(r()*4);
     S.daily[login]=days;
-    S.accounts[login]={label:lab,login,server:srv,currency:'USD',balance:bal,equity:end,floating:flo,dayPL:+(days[tk].pl+flo).toFixed(2),dayPct:(days[tk].pl+flo)/start*100,realized:days[tk].pl,positions:pos,lots:+(pos*(.1+r()*.9)).toFixed(2),trades:days[tk].t,wins:days[tk].w,losses:days[tk].l,day:tk,updated:Date.now(),curve};
+    S.ctl[login]={lot:+(bal*rate({currency:cur})>5000?1:.01*(1+i%3)).toFixed(2),ea:i!==1,ch:{HAMZA:true,VIP:i%2===0,FREE:i!==3,AFRAZ:i!==4,EXPERT:true}};
+    S.accounts[login]={label:lab,login,broker:brk,server:srv,currency:cur,ctlApplied:S.ctl[login],balance:bal,equity:end,floating:flo,dayPL:+(days[tk].pl+flo).toFixed(2),dayPct:(days[tk].pl+flo)/start*100,realized:days[tk].pl,positions:pos,lots:+(pos*(.1+r()*.9)).toFixed(2),trades:days[tk].t,wins:days[tk].w,losses:days[tk].l,day:tk,updated:Date.now(),curve};
   });
   const T=[[['USD','ISM Manufacturing PMI','High',15,'48.6','48.7'],['EUR','German Prelim CPI m/m','Medium',13,'0.2%','0.3%']],
     [['USD','JOLTS Job Openings','High',15,'7.25M','7.19M'],['AUD','Cash Rate','High',3.5,'3.60%','3.60%'],['USD','CB Consumer Confidence','Medium',15,'95.2','94.6']],
@@ -267,18 +297,20 @@ function demo(){
 
 /* ---------- derived ---------- */
 function stale(a){return Date.now()-(+a.updated||0)>180000}
+function inSel(lg){return S.acc==='ALL'||S.acc===lg}
 function dayRow(k){const tk=todayK();let pl=0,t=0,w=0,l=0,wa=0,la=0,has=false;
-  for(const [lg,days] of Object.entries(S.daily)){const x=days&&days[k];if(x){has=true;t+=+x.t||0;w+=+x.w||0;l+=+x.l||0;wa+=+x.wa||0;la+=+x.la||0;if(k!==tk)pl+=+x.pl||0}}
-  if(k===tk){const A=Object.values(S.accounts);if(A.length){has=true;pl=A.reduce((s,a)=>s+(+a.dayPL||0),0)}}
+  for(const [lg,days] of Object.entries(S.daily)){if(!inSel(lg))continue;const x=days&&days[k],f=rate(S.accounts[lg]);if(x){has=true;t+=+x.t||0;w+=+x.w||0;l+=+x.l||0;wa+=(+x.wa||0)*f;la+=(+x.la||0)*f;if(k!==tk)pl+=(+x.pl||0)*f}}
+  if(k===tk){const A=Object.values(S.accounts).filter(a=>inSel(a.login));if(A.length){has=true;pl=A.reduce((s,a)=>s+(+a.dayPL||0)*rate(a),0)}}
   return{pl,t,w,l,wa,la,has}}
+function monthPL(lg){const {y,m}=S.month,pre=`${y}-${String(m+1).padStart(2,'0')}-`,tk=todayK(),a=S.accounts[lg];let s=0;for(const [k,x] of Object.entries(S.daily[lg]||{}))if(k.startsWith(pre)&&k!==tk)s+=+x.pl||0;if(tk.startsWith(pre)&&a)s+=+a.dayPL||0;return s}
 function fNews(){return S.news.filter(e=>(cfg.cur==='ALL'||e.c===cfg.cur)&&(IMPR[e.i]??0)>=(IMPR[cfg.imp]??0))}
 function newsOn(k,all){return (all?S.news:fNews()).filter(e=>dkey(e.d)===k)}
 function totals(){const A=Object.values(S.accounts);const t={bal:0,eq:0,pl:0,flo:0,pos:0,lots:0,w:0,l:0,tr:0,start:0,n:A.length,live:0};
-  for(const a of A){t.bal+=+a.balance||0;t.eq+=+a.equity||0;t.pl+=+a.dayPL||0;t.flo+=+a.floating||0;t.pos+=+a.positions||0;t.lots+=+a.lots||0;t.w+=+a.wins||0;t.l+=+a.losses||0;t.tr+=+a.trades||0;t.start+=(+a.balance||0)-(+a.realized||0);if(!stale(a))t.live++}
+  for(const a of A){const f=rate(a);t.bal+=(+a.balance||0)*f;t.eq+=(+a.equity||0)*f;t.pl+=(+a.dayPL||0)*f;t.flo+=(+a.floating||0)*f;t.pos+=+a.positions||0;t.lots+=+a.lots||0;t.w+=+a.wins||0;t.l+=+a.losses||0;t.tr+=+a.trades||0;t.start+=((+a.balance||0)-(+a.realized||0))*f;if(!stale(a))t.live++}
   return t}
 function curve(){const A=Object.values(S.accounts).filter(a=>Array.isArray(a.curve)&&a.curve.length&&a.day===todayK());if(!A.length)return[];
   const end=Math.max(...A.map(a=>a.curve[a.curve.length-1][0])),out=[];
-  for(let m=0;m<=end;m+=5){let s=0;for(const a of A){let v=a.curve[0][1];for(const p of a.curve){if(p[0]<=m)v=p[1];else break}s+=v}out.push([m,s])}
+  for(let m=0;m<=end;m+=5){let s=0;for(const a of A){let v=a.curve[0][1];for(const p of a.curve){if(p[0]<=m)v=p[1];else break}s+=v*rate(a)}out.push([m,s])}
   return out}
 
 /* ---------- pieces ---------- */
@@ -286,9 +318,10 @@ function calHTML(big){const {y,m}=S.month,first=new Date(Date.UTC(y,m,1)),st=fir
   let h=TD.map((d,i)=>`<div class="dow${i?'':' sun'}">${d}</div>`).join('');
   for(let i=0;i<cells;i++){const k=new Date(Date.UTC(y,m,1-st+i)).toISOString().slice(0,10),inM=+k.slice(5,7)===m+1,r=dayRow(k),ev=newsOn(k),hi=ev.some(e=>e.i==='High'),me=ev.some(e=>e.i==='Medium'),nt=S.notes[k]&&((S.notes[k].items||[]).length||S.notes[k].text);
     h+=`<button class="day${inM?'':' out'}${k===tk?' today':''}${k===S.sel?' sel':''}" data-act="day" data-k="${k}" aria-label="${thDate(k,1)}"><span class="d">${+k.slice(8)}</span>${r.has&&(r.t||r.pl)?`<span class="p ${cls(r.pl)}">${fk(r.pl)}</span>`:''}<span class="dots">${hi?'<i class="H"></i>':''}${me?'<i class="M"></i>':''}${nt?'<i class="N"></i>':''}</span></button>`}
-  return `<div class="hd"><h2>${big?'ปฏิทินกำไรขาดทุน + ข่าว':'ปฏิทินผลการเทรด'}</h2><div style="display:flex;gap:6px;align-items:center"><button class="ibtn" data-act="mon" data-n="-1" aria-label="เดือนก่อน">‹</button><b class="num" style="min-width:128px;text-align:center">${TM[m]} ${y}</b><button class="ibtn" data-act="mon" data-n="1" aria-label="เดือนถัดไป">›</button></div></div>
+  return `<div class="hd"><h2>${big?'ปฏิทินกำไรขาดทุน + ข่าว':'ปฏิทินผลการเทรด'}</h2>${accSel()}<div style="display:flex;gap:6px;align-items:center"><button class="ibtn" data-act="mon" data-n="-1" aria-label="เดือนก่อน">‹</button><b class="num" style="min-width:128px;text-align:center">${TM[m]} ${y}</b><button class="ibtn" data-act="mon" data-n="1" aria-label="เดือนถัดไป">›</button></div></div>
   <div class="cal${big?' big-cal':''}">${h}</div>
   <div class="legend"><span><i style="background:var(--g)"></i>กำไร</span><span><i style="background:var(--r)"></i>ขาดทุน / ข่าวแรง</span><span><i style="background:var(--au)"></i>ข่าวปานกลาง</span><span><i style="border:1.5px solid var(--ink)"></i>มีโน้ต</span></div>`}
+function accSel(){const A=accList();return `<select class="accsel" data-sel="acc" aria-label="เลือกบัญชีในปฏิทิน"><option value="ALL">รวมทุกบัญชี (USD)</option>${A.map(a=>`<option value="${esc(a.login)}" ${S.acc===a.login?'selected':''}>${esc(a.label)}</option>`).join('')}</select>`}
 function monthStats(){const {y,m}=S.month,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),bars=[];let wa=0,la=0,w=0,l=0,t=0,net=0;
   for(let d=1;d<=n;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,r=dayRow(k);bars.push([d,r.pl]);wa+=r.wa;la+=r.la;w+=r.w;l+=r.l;t+=r.t;net+=r.pl}
   return{bars,wa,la,w,l,t,net,rr:w&&l&&la?(wa/w)/(la/l):0}}
@@ -304,16 +337,16 @@ function spark(c){if(!Array.isArray(c)||c.length<2)return'';const ys=c.map(p=>p[
   const pts=c.map(p=>`${(p[0]/mx*100).toFixed(2)},${(34-(p[1]-a)/((b-a)||1)*30).toFixed(2)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 function accCards(){const A=Object.values(S.accounts);if(!A.length)return '<div class="empty">ยังไม่มีบัญชีส่งข้อมูลมา — ติดตั้ง EA CR_PLHub_Pusher ใน MT5</div>';
-  return `<div class="accs">${A.sort((a,b)=>String(a.label).localeCompare(String(b.label))).map(a=>`<div class="acc"><h3><span>${esc(a.label)}</span><span class="tag${stale(a)?' off':''}">${stale(a)?'Offline':'Live'}</span></h3><div class="mut" style="margin-bottom:6px">#${esc(a.login)}</div>
-  <div class="row"><span class="mut">Balance</span><span class="num">${fm(a.balance)}</span></div><div class="row"><span class="mut">Equity</span><span class="num">${fm(a.equity)}</span></div>
-  <div class="row"><span class="mut">P/L วันนี้</span><b class="num ${cls(a.dayPL)}">${fm(a.dayPL,1)}</b></div><div class="row"><span></span><span class="num ${cls(a.dayPL)}">${pc(a.dayPct)}</span></div>${spark(a.curve)}</div>`).join('')}</div>`}
+  return `<div class="accs">${A.map(a=>`<div class="acc"><h3><span>${esc(a.label)}</span><span class="tag${stale(a)?' off':''}">${stale(a)?'Offline':'Live'}</span></h3><div class="mut" style="margin-bottom:6px">#${esc(a.login)}</div>
+  <div class="row"><span class="mut">Balance</span><span class="num">${fmA(a,a.balance)}</span></div><div class="row"><span class="mut">Equity</span><span class="num">${fmA(a,a.equity)}</span></div>
+  <div class="row"><span class="mut">P/L วันนี้</span><b class="num ${cls(a.dayPL)}">${fmA(a,a.dayPL,1)}</b></div><div class="row"><span class="mut">EA</span><span class="tag${(S.ctl[a.login]||{}).ea===false?' off':''}">${(S.ctl[a.login]||{}).ea===false?'ปิด':'เปิด'}</span></div><div class="row"><span></span><span class="num ${cls(a.dayPL)}">${pc(a.dayPct)}</span></div>${spark(a.curve)}</div>`).join('')}</div>`}
 function dayPanel(k){const r=dayRow(k),tg=+cfg.target||0,pr=tg?Math.max(0,Math.min(100,r.pl/tg*100)):0,tk=todayK();
-  const per=Object.values(S.accounts).map(a=>{const x=k===tk?{pl:a.dayPL}:(S.daily[a.login]||{})[k];return x?[a.label,+x.pl||0]:null}).filter(Boolean);
-  return `<div class="card"><div class="hd"><h2>สรุปกำไรขาดทุน ${k===tk?'วันนี้':thDate(k)}</h2></div><div class="sum">
+  const per=Object.values(S.accounts).filter(a=>inSel(a.login)).map(a=>{const x=k===tk?{pl:a.dayPL}:(S.daily[a.login]||{})[k];return x?[a,+x.pl||0]:null}).filter(Boolean);
+  return `<div class="card"><div class="hd"><h2>สรุปกำไรขาดทุน ${k===tk?'วันนี้':thDate(k)}</h2><span class="mut">${S.acc==='ALL'?'ทุกบัญชี':esc((S.accounts[S.acc]||{}).label||'')}</span></div><div class="sum">
   <div class="ln"><span>จำนวนออเดอร์ที่ปิด</span><b class="num">${r.t} ไม้</b></div><div class="ln"><span>กำไร (TP)</span><b class="num g">${r.w} ไม้</b></div><div class="ln"><span>ขาดทุน (SL)</span><b class="num r">${r.l} ไม้</b></div>
   <div class="ln" style="border-color:${r.pl>=0?'#2bff7a':'#ff3b4f'}"><span>กำไรสุทธิ${k===tk?' (รวม floating)':''}</span><b class="num big ${cls(r.pl)}">${fm(r.pl,1)}</b></div>
   ${tg?`<div><div class="row" style="display:flex;justify-content:space-between"><span class="mut">เป้าหมาย ${fm(tg)}</span><b class="${r.pl>=tg?'g':'au'}">${r.pl>=tg?'เกินเป้า':'ยังไม่ถึงเป้า'} ${pr.toFixed(0)}%</b></div><div class="prog"><b style="width:${pr}%"></b></div></div>`:''}
-  ${per.length?`<table><tbody>${per.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n ${cls(v)}">${fm(v,1)}</td></tr>`).join('')}</tbody></table>`:''}</div></div>`}
+  ${per.length?`<table><tbody>${per.map(([a,v])=>`<tr><td>${esc(a.label)}</td><td class="n ${cls(v)}">${fmA(a,v,1)}</td></tr>`).join('')}</tbody></table>`:''}</div></div>`}
 
 /* ---------- views ---------- */
 const figs={};
@@ -321,13 +354,14 @@ function render(){
   const t=totals(),tk=todayK();
   if(!S.month){S.month={y:+tk.slice(0,4),m:+tk.slice(5,7)-1}}
   if(!S.sel)S.sel=tk;
+  if(S.acc!=='ALL'&&Object.keys(S.accounts).length&&!S.accounts[S.acc])S.acc='ALL';
   $('#st').className='pill'+(S.demo?' demo':'');
   $('#st').innerHTML=S.demo?'ข้อมูลตัวอย่าง · ยังไม่ได้เชื่อม Firebase':`<span class="dot ${S.err?'a':'g'}"></span>${t.n} บัญชี · อัปเดต ${S.upd?hm(S.upd)+':'+String(S.upd.getSeconds()).padStart(2,'0'):'–'}${S.err?' · '+esc(S.err):''}`;
   $('#pills').innerHTML=[['Firebase',S.demo?'a':S.err?'r':'g'],['MT5 '+t.live+'/'+t.n,S.demo?'a':t.n&&t.live===t.n?'g':t.live?'a':'r'],['FF News',S.news.length?'g':'a']].map(([l,c])=>`<span class="sp"><span class="dot ${c}"></span>${esc(l)}</span>`).join('');
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view));
-  $('#ttl').textContent={home:'ทุกบัญชี MT5',calendar:'ปฏิทินข่าว & กำไร',news:'ข่าว Forex Factory',accounts:'บัญชี MT5',setup:'ตั้งค่า'}[S.view];
-  const ae=document.activeElement;if(ae&&ae.matches('.nin,.njr,#v-setup *')&&$('#v-'+S.view).contains(ae))return;
+  $('#ttl').textContent={home:'ทุกบัญชี MT5',calendar:'ปฏิทินข่าว & กำไร',news:'ข่าว Forex Factory',accounts:'บัญชี & ควบคุม EA',setup:'ตั้งค่า'}[S.view];
+  const ae=document.activeElement;if(ae&&ae.matches('.nin,.njr,#v-setup *,[data-in=lot]')&&$('#v-'+S.view).contains(ae))return;
   ({home:vHome,calendar:vCal,news:vNews,accounts:vAcc,setup:vSet})[S.view](t,tk);
   for(const s of document.querySelectorAll('.fig>svg'))fig.observe(s);
 }
@@ -374,10 +408,31 @@ function vNews(t,tk){const sun=addD(addD(tk,-kd(tk).getUTCDay()),S.wk*7),sat=add
   <label>ผลกระทบขั้นต่ำ<select id="f-imp">${['High','Medium','Low'].map(i=>`<option value="${i}" ${i===cfg.imp?'selected':''}>${IMPT[i]}ขึ้นไป</option>`).join('')}</select></label>
   <div style="display:flex;gap:6px;align-items:end"><button class="ibtn" data-act="wk" data-n="-1" aria-label="สัปดาห์ก่อน">‹</button><b class="num" style="padding:8px">${thDate(sun)} – ${thDate(sat)}</b><button class="ibtn" data-act="wk" data-n="1" aria-label="สัปดาห์ถัดไป">›</button></div></div>
   ${weekList(list,false)}<p class="mut" style="font-size:13px">เวลาแสดงตามเขต ${esc(cfg.tz)} · ฟีดฟรีของ Forex Factory มีเฉพาะสัปดาห์ปัจจุบัน ระบบจะเก็บสัปดาห์เก่าสะสมไว้ใน Firebase ค่า "จริง" จะว่างถ้าฟีดไม่ได้ส่งมา</p></div>`}
-function vAcc(){const A=Object.values(S.accounts);
-  $('#v-accounts').innerHTML=`<div class="card"><div class="hd"><h2>รายละเอียดทุกบัญชี</h2>${S.demo?'<span class="sample">ข้อมูลตัวอย่าง</span>':''}</div>${A.length?`<table class="stack"><thead><tr><th>บัญชี</th><th>Server</th><th class="n">Balance</th><th class="n">Equity</th><th class="n">Floating</th><th class="n">P/L วันนี้</th><th class="n">ออเดอร์</th><th class="n">ชนะ/แพ้</th><th>อัปเดต</th></tr></thead><tbody>
-  ${A.map(a=>`<tr><td><b>${esc(a.label)}</b> <span class="mut">#${esc(a.login)}</span></td><td>${esc(a.server)}</td><td class="n">${fm(a.balance)}</td><td class="n">${fm(a.equity)}</td><td class="n ${cls(a.floating)}">${fm(a.floating,1)}</td><td class="n ${cls(a.dayPL)}">${fm(a.dayPL,1)} (${pc(a.dayPct)})</td><td class="n">${+a.positions||0} · ${(+a.lots||0).toFixed(2)} lot</td><td class="n">${+a.wins||0}/${+a.losses||0}</td><td><span class="tag${stale(a)?' off':''}">${stale(a)?'Offline':'Live'}</span> ${a.updated?hm(new Date(+a.updated)):''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีบัญชี</div>'}</div>`}
-function vSet(){$('#c-url').value=cfg.url;$('#c-auth').value=cfg.auth;$('#c-tz').value=cfg.tz;$('#c-target').value=cfg.target;$('#c-poll').value=cfg.poll}
+function ini(a){const n=String(a.broker||a.label||'?'),c=(n.match(/[A-Z]/g)||[]).join('');return (c.length>=2?c.slice(0,2):n.replace(/\s/g,'').slice(0,2)).toUpperCase()}
+function accList(){return Object.values(S.accounts).sort((a,b)=>String(a.label).localeCompare(String(b.label)))}
+function dft(lg){const c=S.ctl[lg]||{};return S.draft[lg]??={lot:+c.lot||0.01,ea:c.ea!==false,ch:Object.assign({HAMZA:true,VIP:true,FREE:true,AFRAZ:true,EXPERT:true},c.ch||{})}}
+function same(a,b){return !!a&&!!b&&Math.abs((+a.lot||0)-(+b.lot||0))<1e-9&&(a.ea!==false)===(b.ea!==false)&&CH.every(c=>!!(a.ch||{})[c]===!!(b.ch||{})[c])}
+function ctlCard(a){const lg=a.login,d=dft(lg),saved=S.ctl[lg],ap=a.ctlApplied,dirty=!same(d,saved||{lot:0.01,ea:true,ch:{HAMZA:true,VIP:true,FREE:true,AFRAZ:true,EXPERT:true}}),mp=monthPL(lg);
+  const sync=dirty?'<span class="dot a"></span><span class="au">ยังไม่ได้บันทึก</span>':!saved?'<span class="dot"></span><span class="mut">ยังไม่เคยตั้งค่าจากเว็บ</span>':same(saved,ap)?'<span class="dot g"></span><span class="g">EA ใช้ค่านี้แล้ว</span>':'<span class="dot a"></span><span class="au">ส่งแล้ว รอ EA รับคำสั่ง…</span>';
+  return `<div class="ctl${d.ea?' on':''}" data-lg="${esc(lg)}">
+  <h3><span class="brk"><span class="av">${esc(ini(a))}</span><span>${esc(a.label)}<span class="mut" style="display:block;font:400 12px Kanit;font-style:normal">#${esc(lg)} · ${esc(a.server)}</span></span></span><span class="tag${stale(a)?' off':''}">${stale(a)?'Offline':'Live'}</span></h3>
+  <div class="kv"><div><span>Balance</span><b>${fmA(a,a.balance)}</b></div><div><span>Equity</span><b>${fmA(a,a.equity)}</b></div>
+   <div><span>P/L วันนี้</span><b class="${cls(a.dayPL)}">${fmA(a,a.dayPL,1)}</b></div><div><span>P/L ${TMS[S.month.m]}</span><b class="${cls(mp)}">${fmA(a,mp,1)}</b></div></div>
+  <div class="crow"><span>EA TG Pro ${d.ea?'<b class="g">เปิดอยู่</b>':'<b class="r">ปิดอยู่</b>'}</span><button class="sw" role="switch" aria-checked="${d.ea}" aria-label="เปิดปิด EA ${esc(a.label)}" data-act="cea"></button></div>
+  <div class="crow"><span>Lot ต่อออเดอร์</span><div class="lot"><button class="ibtn" data-act="clot" data-n="-1" aria-label="ลด lot">−</button><input class="inp" inputmode="decimal" data-in="lot" value="${d.lot.toFixed(2)}" aria-label="Lot ${esc(a.label)}"><button class="ibtn" data-act="clot" data-n="1" aria-label="เพิ่ม lot">+</button></div></div>
+  <div class="crow"><span>รับสัญญาณ Telegram</span><div class="chips">${CH.map(c=>`<button class="chip" aria-pressed="${!!d.ch[c]}" data-act="cch" data-c="${c}">${c}</button>`).join('')}</div></div>
+  <div class="crow"><span class="sync">${sync}</span><div style="display:flex;gap:8px"><button class="btn ghost" data-act="ccal" style="min-height:40px;padding:6px 12px">ปฏิทิน</button><button class="btn" data-act="csave" style="min-height:40px;padding:6px 14px" ${dirty?'':'disabled'}>บันทึก</button></div></div>
+  </div>`}
+function vAcc(t){const A=accList();
+  $('#v-accounts').innerHTML=`<div class="card" style="margin-bottom:14px"><div class="hd"><h2>ควบคุม EA รายบัญชี</h2>${S.demo?'<span class="sample">ข้อมูลตัวอย่าง · กดเล่นได้ ไม่ส่งไป MT5 จริง</span>':''}</div>${A.length?`<div class="ctls">${A.map(ctlCard).join('')}</div>`:'<div class="empty">ยังไม่มีบัญชี</div>'}</div>
+  <div class="card"><div class="hd"><h2>สรุปทุกบัญชี</h2><span class="mut">ยอดรวมแปลงเป็น USD (USC ÷ 100)</span></div>${A.length?`<table class="stack"><thead><tr><th>บัญชี</th><th>Server</th><th class="n">Balance</th><th class="n">Equity</th><th class="n">Floating</th><th class="n">P/L วันนี้</th><th class="n">ออเดอร์</th><th class="n">ชนะ/แพ้</th><th>อัปเดต</th></tr></thead><tbody>
+  ${A.map(a=>`<tr><td><b>${esc(a.label)}</b> <span class="mut">#${esc(a.login)}</span></td><td>${esc(a.server)}</td><td class="n">${fmA(a,a.balance)}</td><td class="n">${fmA(a,a.equity)}</td><td class="n ${cls(a.floating)}">${fmA(a,a.floating,1)}</td><td class="n ${cls(a.dayPL)}">${fmA(a,a.dayPL,1)} (${pc(a.dayPct)})</td><td class="n">${+a.positions||0} · ${(+a.lots||0).toFixed(2)} lot</td><td class="n">${+a.wins||0}/${+a.losses||0}</td><td><span class="tag${stale(a)?' off':''}">${stale(a)?'Offline':'Live'}</span> ${a.updated?hm(new Date(+a.updated)):''}</td></tr>`).join('')}
+  <tr class="tot"><td>ยอดรวม (USD)</td><td>${t.n} บัญชี</td><td class="n">${fm(t.bal)}</td><td class="n">${fm(t.eq)}</td><td class="n ${cls(t.flo)}">${fm(t.flo,1)}</td><td class="n ${cls(t.pl)}">${fm(t.pl,1)}</td><td class="n">${t.pos} · ${t.lots.toFixed(2)} lot</td><td class="n">${t.w}/${t.l}</td><td></td></tr></tbody></table>`:'<div class="empty">ยังไม่มีบัญชี</div>'}</div>`}
+async function saveCtl(lg){const d=dft(lg),v={lot:+d.lot.toFixed(2),ea:d.ea,ch:Object.assign({},d.ch),ts:Date.now()};
+  if(S.demo||!cfg.url){S.ctl[lg]=v;render();toast('ตัวอย่าง: บันทึกแล้ว (ยังไม่ส่งไป MT5 จริง)');setTimeout(()=>{if(S.accounts[lg])S.accounts[lg].ctlApplied=v;render()},1800);return}
+  try{const r=await fetch(fbu('control/'+lg),{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw new Error('HTTP '+r.status);S.ctl[lg]=v;toast('ส่งคำสั่งแล้ว EA จะรับภายใน ~30 วินาที');render()}
+  catch(e){toast('ส่งคำสั่งไม่สำเร็จ: '+(e.message||e))}}
+function vSet(){$('#c-url').value=cfg.url;$('#c-room').value=cfg.room;$('#c-auth').value=cfg.auth;$('#c-tz').value=cfg.tz;$('#c-target').value=cfg.target;$('#c-poll').value=cfg.poll}
 
 /* ---------- charts ---------- */
 const fig=new ResizeObserver(es=>{for(const e of es){const f=figs[e.target.id];if(f)f(e.target)}});
@@ -386,16 +441,16 @@ function drawCurve(s){const W=s.clientWidth,H=s.clientHeight,pts=curve();if(!W)r
   const nar=W<420,L=nar?6:64,R=nar?6:14,T=18,B=24,ys=pts.map(p=>p[1]);let a=Math.min(...ys),b=Math.max(...ys);const pd=(b-a)*.15||Math.max(1,b*.001);a-=pd;b+=pd;
   const x1=Math.max(180,Math.ceil((pts[pts.length-1][0]+30)/60)*60),X=m=>L+m/x1*(W-L-R),Y=v=>T+(1-(v-a)/(b-a))*(H-T-B);
   const up=ys[ys.length-1]>=ys[0],col=up?'#2bff7a':'#ff3b4f',line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
-  let g='';if(!nar)for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a1e0c" stroke-dasharray="3 4"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="ax">${fy(v)}</text>`}
+  let g='';if(!nar)for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1a3226" stroke-dasharray="3 4"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="ax">${fy(v)}</text>`}
   const step=x1/60>8?(nar?240:120):60;for(let m=0;m<=x1;m+=step)g+=`<text x="${X(m)}" y="${H-6}" text-anchor="${m===0?'start':m>=x1?'end':'middle'}" class="ax">${String(m/60|0).padStart(2,'0')}:00</text>`;
   const lp=pts[pts.length-1],lx=X(lp[0]),ly=Y(lp[1]),lab=fm(lp[1]),lw=lab.length*7.4+16,bx=Math.min(Math.max(lx-lw/2,L),W-R-lw),by=ly-34<2?ly+12:ly-34;
   s.innerHTML=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${g}
   <path d="${line}L${X(lp[0])},${H-B}L${X(pts[0][0])},${H-B}Z" fill="url(#cg)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="${lx}" cy="${ly}" r="5" fill="${col}" stroke="#050505" stroke-width="2"/><rect x="${bx}" y="${by}" width="${lw}" height="24" rx="7" fill="#0a0806" stroke="${col}"/><text x="${bx+lw/2}" y="${by+16.5}" text-anchor="middle" fill="var(--ink)" style="font:700 13px 'Exo 2'">${lab}</text>`}
+  <circle cx="${lx}" cy="${ly}" r="5" fill="${col}" stroke="#040b07" stroke-width="2"/><rect x="${bx}" y="${by}" width="${lw}" height="24" rx="7" fill="#06110b" stroke="${col}"/><text x="${bx+lw/2}" y="${by+16.5}" text-anchor="middle" fill="var(--ink)" style="font:700 13px 'Exo 2'">${lab}</text>`}
 function drawBars(s,bars){const W=s.clientWidth,H=s.clientHeight;if(!W)return;const nar=W<420,L=nar?4:44,R=4,T=8,B=20,vs=bars.map(b=>b[1]),mx=Math.max(1,...vs.map(Math.abs));
   const Y=v=>T+(1-(v+mx)/(2*mx))*(H-T-B),bw=(W-L-R)/bars.length;let g='';
   if(!nar)for(const v of [mx,0,-mx])g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${fk(v)}</text>`;
-  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#5a3c10"/>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#2f5a42"/>`;
   bars.forEach(([d,v],i)=>{if(v){const y=Y(Math.max(v,0)),h=Math.max(1.5,Math.abs(Y(v)-Y(0)));g+=`<rect x="${L+i*bw+bw*.18}" y="${v>0?y:Y(0)}" width="${bw*.64}" height="${h}" rx="1.5" fill="${v>0?'#2bff7a':'#ff3b4f'}"><title>${d}: ${fm(v,1)}</title></rect>`}
     if(d===1||d%5===0)g+=`<text x="${L+i*bw+bw/2}" y="${H-4}" text-anchor="middle" class="ax">${d}</text>`});
   s.innerHTML=g}
@@ -417,15 +472,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='ndel'&&box){const k=box.dataset.k;S.notes[k].items.splice(+b.dataset.i,1);saveNote(k);render()}
   else if(a==='ntog'&&box){const k=box.dataset.k,it=S.notes[k].items[+b.dataset.i];it.d=b.checked;saveNote(k);b.closest('li').classList.toggle('done',it.d)}
   else if(a==='demo'){cfg.url='';LS.set('cfg',cfg);S.live=false;demo();$('#c-msg').textContent='ใช้ข้อมูลตัวอย่างอยู่';render()}
+  else if(a==='cea'||a==='clot'||a==='cch'||a==='csave'||a==='ccal'){const lg=b.closest('.ctl').dataset.lg,d=dft(lg);
+    if(a==='cea')d.ea=!d.ea;else if(a==='clot')d.lot=Math.max(.01,Math.round((d.lot+.01*+b.dataset.n)*100)/100);else if(a==='cch')d.ch[b.dataset.c]=!d.ch[b.dataset.c];
+    else if(a==='csave'){saveCtl(lg);return}else if(a==='ccal'){S.acc=lg;LS.set('acc',lg);go('calendar');return}
+    render()}
+  else if(a==='rshow'){const i=$('#c-room');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'แสดง':'ซ่อน'}
+  else if(a==='rcopy'){navigator.clipboard?.writeText($('#c-room').value).then(()=>toast('คัดลอกรหัสห้องแล้ว'),()=>toast('คัดลอกไม่ได้'))}
   else if(a==='copy'){navigator.clipboard?.writeText($('#'+b.dataset.src).textContent).then(()=>toast('คัดลอกแล้ว'),()=>toast('คัดลอกไม่ได้ ลองเลือกข้อความเอง'))}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.nin')){e.preventDefault();addNote(e.target.closest('.notes'))}});
 let jt;document.addEventListener('input',e=>{if(e.target.matches('.njr')){const k=e.target.closest('.notes').dataset.k;(S.notes[k]??={items:[],text:''}).text=e.target.value;clearTimeout(jt);jt=setTimeout(()=>saveNote(k),700)}});
-document.addEventListener('change',e=>{if(e.target.id==='f-cur'){cfg.cur=e.target.value;LS.set('cfg',cfg);render()}if(e.target.id==='f-imp'){cfg.imp=e.target.value;LS.set('cfg',cfg);render()}});
-$('#fcfg').addEventListener('submit',async e=>{e.preventDefault();cfg.url=$('#c-url').value.trim();cfg.auth=$('#c-auth').value.trim();cfg.tz=$('#c-tz').value;cfg.target=+$('#c-target').value||0;cfg.poll=Math.max(5,+$('#c-poll').value||15);LS.set('cfg',cfg);
-  const m=$('#c-msg');if(!cfg.url){m.textContent='ใส่ URL ก่อน';return}m.textContent='กำลังเชื่อมต่อ…';
+document.addEventListener('change',e=>{if(e.target.dataset.sel==='acc'){S.acc=e.target.value;LS.set('acc',S.acc);render();return}
+  if(e.target.dataset.in==='lot'){const lg=e.target.closest('.ctl').dataset.lg,v=parseFloat(e.target.value);if(v>0)dft(lg).lot=Math.round(v*100)/100;render();return}if(e.target.id==='f-cur'){cfg.cur=e.target.value;LS.set('cfg',cfg);render()}if(e.target.id==='f-imp'){cfg.imp=e.target.value;LS.set('cfg',cfg);render()}});
+$('#fcfg').addEventListener('submit',async e=>{e.preventDefault();cfg.url=$('#c-url').value.trim();cfg.room=$('#c-room').value.trim();cfg.auth=$('#c-auth').value.trim();cfg.tz=$('#c-tz').value;cfg.target=+$('#c-target').value||0;cfg.poll=Math.max(5,+$('#c-poll').value||15);LS.set('cfg',cfg);
+  const m=$('#c-msg');if(!cfg.url){m.textContent='ใส่ URL ก่อน';return}if(cfg.room.length<24){m.textContent='ใส่รหัสห้อง (อย่างน้อย 24 ตัว) จาก log ของ EA';return}m.textContent='กำลังเชื่อมต่อ…';
   try{await getJ('accounts');S.demo=false;S.live=false;S.accounts={};S.daily={};S.news=[];m.innerHTML='<span class="g">เชื่อมต่อสำเร็จ</span>';await loadFast();await loadSlow();restart()}
-  catch(err){m.innerHTML='<span class="r">เชื่อมต่อไม่ได้: '+esc(err.message||err)+'</span> — เช็ค URL, secret และ rules'}});
+  catch(err){m.innerHTML='<span class="r">เชื่อมต่อไม่ได้: '+esc(err.message||err)+'</span> — เช็ค URL, รหัสห้อง และ rules'}});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['home','calendar','news','accounts','setup'].includes(v)&&v!==S.view)go(v)});
 const clock=()=>{$('#clock').textContent=hm(new Date())+':'+String(new Date().getSeconds()).padStart(2,'0')};
 let t1,t2;function restart(){clearInterval(t1);clearInterval(t2);t1=setInterval(loadFast,cfg.poll*1000);t2=setInterval(loadSlow,300000)}

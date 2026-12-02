@@ -6,11 +6,12 @@
 //| Attach to ONE chart per MT5 account. Does not trade.             |
 //+------------------------------------------------------------------+
 #property copyright "Dream AI Games by CR"
-#property version   "1.00"
-#property description "DatBot P/L Hub pusher: account P/L + Forex Factory news -> Firebase"
+#property version   "1.04"
+#property description "DatBot P/L Hub pusher: account P/L + Forex Factory news -> Firebase, DatBot control -> CR_TG_Pro_EA"
 
 input string FirebaseURL   = "https://YOUR-PROJECT-default-rtdb.firebaseio.com"; // Firebase RTDB URL
-input string FirebaseAuth  = "";        // Database secret (optional)
+input string RoomKey       = "";        // Room key (blank = shared key of this VPS, created automatically)
+input string FirebaseAuth  = "";        // Database secret (optional, not needed with a room key)
 input string AccountLabel  = "Exness";  // Name shown in DatBot
 input int    TZOffsetHours = -8;        // Day boundary: California -8 (PST) / -7 (PDT), Thailand +7
 input int    PushSeconds   = 30;        // How often to send account data
@@ -20,7 +21,8 @@ input int    NewsMinutes   = 60;        // How often to fetch Forex Factory (kee
 
 #define FF_URL "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 
-string   gKey;
+string   gKey, gRoom = "";
+#define ROOM_FILE "datbot_plhub_room.txt"
 datetime gLastHist = 0, gLastNews = 0, gLastCurve = 0;
 string   gCurve = "";
 int      gCurveDay = -1, gCurveN = 0;
@@ -40,7 +42,7 @@ string FB(string path, string method)
 {
    string u=FirebaseURL;
    while(StringLen(u)>0 && StringSubstr(u,StringLen(u)-1)=="/") u=StringSubstr(u,0,StringLen(u)-1);
-   u += "/plbot/"+path+".json?x-http-method-override="+method;
+   u += "/plbot/"+gRoom+"/"+path+".json?x-http-method-override="+method;
    if(FirebaseAuth!="") u += "&auth="+FirebaseAuth;
    return u;
 }
@@ -68,6 +70,69 @@ bool Send(string path,string method,string json)
    int code=Http("POST",FB(path,method),json,resp);   // method override = works with any WebRequest build
    if(code!=200){ PrintFormat("Firebase %s %s -> %d %s",method,path,code,StringSubstr(resp,0,200)); return false; }
    return true;
+}
+
+//--- room key: one long random key shared by every terminal on this computer (Common\Files)
+string ReadRoomFile()
+{
+   int h=FileOpen(ROOM_FILE,FILE_READ|FILE_TXT|FILE_ANSI|FILE_COMMON|FILE_SHARE_READ);
+   if(h==INVALID_HANDLE) return "";
+   string k=FileReadString(h); FileClose(h);
+   StringTrimLeft(k); StringTrimRight(k); return k;
+}
+string MakeRoom()
+{
+   string cs="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", k="";
+   MathSrand((int)(GetMicrosecondCount()^(ulong)TimeLocal()^(ulong)AccountInfoInteger(ACCOUNT_LOGIN)));
+   for(int i=0;i<32;i++) k+=StringSubstr(cs,MathRand()%StringLen(cs),1);
+   return k;
+}
+string GetRoom()
+{
+   if(StringLen(RoomKey)>=24) return RoomKey;
+   string k=ReadRoomFile();
+   if(StringLen(k)>=24) return k;
+   int h=FileOpen(ROOM_FILE,FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON);
+   if(h!=INVALID_HANDLE){ FileWriteString(h,MakeRoom()); FileClose(h); }
+   return ReadRoomFile();
+}
+
+//--- DatBot control: Firebase plbot/control/<login> -> terminal global variables read by CR_TG_Pro_EA (v1.05+)
+double gCtlTs = 0;
+string GVP(){ return "DBTG_"+gKey+"_"; }
+double JD(string j,string k){ int p=StringFind(j,"\""+k+"\":"); if(p<0) return -1; return StringToDouble(StringSubstr(j,p+StringLen(k)+3,32)); }
+bool   JB(string j,string k,bool def){ int p=StringFind(j,"\""+k+"\":"); if(p<0) return def; return StringSubstr(j,p+StringLen(k)+3,4)=="true"; }
+
+void PullControl()
+{
+   string resp;
+   int code=Http("GET",FB("control/"+gKey,"GET"),"",resp);
+   if(code!=200){ PrintFormat("Firebase GET control/%s -> %d %s",gKey,code,StringSubstr(resp,0,120)); return; }
+   if(StringFind(resp,"\"ts\"")<0) return;                  // nothing set from the web yet
+   double ts=JD(resp,"ts"); if(ts<=0 || ts==gCtlTs) return;
+   gCtlTs=ts;
+   double lot=JD(resp,"lot");
+   int c=StringFind(resp,"\"ch\":"); string ch=(c>=0)?StringSubstr(resp,c):"";
+   string p=GVP();
+   if(lot>0) GlobalVariableSet(p+"LOT",lot);
+   GlobalVariableSet(p+"ON", JB(resp,"ea",true)?1:0);
+   GlobalVariableSet(p+"CH1",JB(ch,"HAMZA",true)?1:0);
+   GlobalVariableSet(p+"CH2",JB(ch,"VIP",true)?1:0);
+   GlobalVariableSet(p+"CH3",JB(ch,"FREE",true)?1:0);
+   GlobalVariableSet(p+"CH4",JB(ch,"AFRAZ",true)?1:0);
+   GlobalVariableSet(p+"CH5",JB(ch,"EXPERT",true)?1:0);
+   GlobalVariableSet(p+"TS",ts);                              // set last: TG Pro applies when TS changes
+   PrintFormat("DatBot control received: lot %.2f, EA %s",lot,JB(resp,"ea",true)?"on":"off");
+}
+
+string CtlApplied()
+{
+   string p=GVP();
+   if(!GlobalVariableCheck(p+"TS") || !GlobalVariableCheck(p+"ACK") || GlobalVariableGet(p+"ACK")!=GlobalVariableGet(p+"TS")) return "null";
+   return StringFormat("{\"lot\":%.2f,\"ea\":%s,\"ts\":%.0f,\"ch\":{\"HAMZA\":%s,\"VIP\":%s,\"FREE\":%s,\"AFRAZ\":%s,\"EXPERT\":%s}}",
+      GlobalVariableGet(p+"LOT"),GlobalVariableGet(p+"ON")!=0?"true":"false",GlobalVariableGet(p+"TS"),
+      GlobalVariableGet(p+"CH1")!=0?"true":"false",GlobalVariableGet(p+"CH2")!=0?"true":"false",GlobalVariableGet(p+"CH3")!=0?"true":"false",
+      GlobalVariableGet(p+"CH4")!=0?"true":"false",GlobalVariableGet(p+"CH5")!=0?"true":"false");
 }
 
 //--- deal statistics per local day ------------------------------------
@@ -132,9 +197,9 @@ void PushAccount()
    string js=StringFormat(
       "{\"label\":\"%s\",\"login\":\"%s\",\"broker\":\"%s\",\"server\":\"%s\",\"currency\":\"%s\","
       "\"balance\":%.2f,\"equity\":%.2f,\"floating\":%.2f,\"dayPL\":%.2f,\"dayPct\":%.3f,\"realized\":%.2f,"
-      "\"positions\":%d,\"lots\":%.2f,\"trades\":%d,\"wins\":%d,\"losses\":%d,\"day\":\"%s\",\"updated\":%I64d,\"curve\":[%s]}",
+      "\"positions\":%d,\"lots\":%.2f,\"trades\":%d,\"wins\":%d,\"losses\":%d,\"day\":\"%s\",\"updated\":%I64d,\"ctlApplied\":%s,\"curve\":[%s]}",
       Esc(AccountLabel),gKey,Esc(AccountInfoString(ACCOUNT_COMPANY)),Esc(AccountInfoString(ACCOUNT_SERVER)),AccountInfoString(ACCOUNT_CURRENCY),
-      bal,eq,flo,dayPL,pct,pl[ti],pos,lots,tr[ti],wn[ti],ls[ti],DKey(today),(long)TimeGMT()*1000,gCurve);
+      bal,eq,flo,dayPL,pct,pl[ti],pos,lots,tr[ti],wn[ti],ls[ti],DKey(today),(long)TimeGMT()*1000,CtlApplied(),gCurve);
    Send("accounts/"+gKey,"PUT",js);
 
    //--- daily history (PATCH = only the listed days change)
@@ -157,11 +222,11 @@ void PushNewsFeed()
    if(code!=200 || StringLen(raw)<5 || StringGetCharacter(raw,0)!='['){ PrintFormat("Forex Factory feed -> %d",code); gLastNews=TimeLocal()-NewsMinutes*60+600; return; }
    MqlDateTime t; datetime loc=LocalNow(); TimeToStruct(loc,t);
    string wk=DKey((datetime)(DayStart(loc)-t.day_of_week*86400));       // Sunday of this week
+   // Wait the full NewsMinutes before the next fetch even if Firebase rejects the write,
+   // so a Firebase problem (e.g. missing secret) never hammers Forex Factory into a 429.
+   gLastNews=TimeLocal();
    if(Send("newsweeks/"+wk,"PUT",raw))
-   {
       Send("newsmeta","PUT",StringFormat("{\"fetched\":%I64d,\"week\":\"%s\"}",(long)TimeGMT()*1000,wk));
-      gLastNews=TimeLocal();
-   }
 }
 
 //--- events -------------------------------------------------------------
@@ -169,6 +234,10 @@ int OnInit()
 {
    if(StringFind(FirebaseURL,"YOUR-PROJECT")>=0){ Alert("CR_PLHub_Pusher: set FirebaseURL first"); return INIT_PARAMETERS_INCORRECT; }
    gKey=IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN));
+   gRoom=GetRoom();
+   if(StringLen(gRoom)<24){ Alert("CR_PLHub_Pusher: room key must be at least 24 characters"); return INIT_PARAMETERS_INCORRECT; }
+   PrintFormat("DatBot room key (paste into the P/L Hub settings, keep it private): %s",gRoom);
+   gLastNews=0; gLastHist=0;   // fetch news / full history right away after inputs change (e.g. secret added)
    EventSetTimer(MathMax(10,PushSeconds));
    OnTimer();
    return INIT_SUCCEEDED;
@@ -179,6 +248,7 @@ void OnDeinit(const int reason){ EventKillTimer(); }
 void OnTimer()
 {
    if(AccountInfoInteger(ACCOUNT_LOGIN)==0) return;
+   PullControl();
    PushAccount();
    if(PushNews && (gLastNews==0 || TimeLocal()-gLastNews>=MathMax(30,NewsMinutes)*60)) PushNewsFeed();
 }
